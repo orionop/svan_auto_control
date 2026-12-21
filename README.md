@@ -40,16 +40,16 @@ Run as a script, it switches to trot and drives circles of 0.8 m radius, stoppin
 ### HTTP bridge
 
 `bridge/bridge.py` is a FastAPI server that turns each web request into a `SvanCommand` message on
-`/svan/simple_control`. It validates the request, publishes the command and records it in a history. If ROS is not
-available it runs in a mock mode that logs the commands without sending them. The server listens on
-`http://127.0.0.1:8888`, and the interactive documentation is at `/docs`.
+`/svan/simple_control`. It validates the request, limits each value to its range, publishes the command and records
+it in a history. If ROS is not available it runs in a mock mode that logs the commands without sending them. The
+server listens on port 8888, and the interactive documentation is at `/docs`.
 
 | Endpoint | Method | Body |
 |---|---|---|
 | `/` | GET | Status of the bridge |
 | `/history` | GET | Commands received so far |
 | `/mode` | POST | `operation_mode`: 1 stop, 2 twirl, 3 pushup, 4 trot, 5 sleep |
-| `/movement` | POST | `vel_x`, `vel_y`, each from -1.0 to 1.0 |
+| `/movement` | POST | `vel_x`, `vel_y`, and an optional `yaw_offset`, each from -1.0 to 1.0 |
 | `/roll` | POST | `roll`, from -1.0 to 1.0 |
 | `/pitch` | POST | `pitch`, from -1.0 to 1.0 |
 | `/yaw` | POST | `yaw`: 0 left, 1 right, 2 none |
@@ -72,9 +72,8 @@ svan_auto_control/
 ## Installation
 
 Requirements: the SVAN M2 software stack with the `svan_utils` package, running on ROS 1 with `rospy` and `std_msgs`.
-The bridge also needs the `svan_simple_control_msgs` package, which defines `SvanCommand`, and a node that executes
-those commands, such as the one in
-[svan_simple_control](https://github.com/kry0sc0pic/svan_simple_control).
+The bridge also needs the [svan_simple_control](https://github.com/kry0sc0pic/svan_simple_control) package, which
+defines `SvanCommand` and provides the node that executes the commands.
 
 ```bash
 cd ~/xMo/src
