@@ -72,8 +72,7 @@ svan_auto_control/
 ## Installation
 
 Requirements: the SVAN M2 software stack with the `svan_utils` package, running on ROS 1 with `rospy` and `std_msgs`.
-The bridge also needs the [svan_simple_control](https://github.com/kry0sc0pic/svan_simple_control) package, which
-defines `SvanCommand` and provides the node that executes the commands.
+The bridge publishes `SvanCommand` messages (`svan_simple_control.msg`) to the node that executes them.
 
 ```bash
 cd ~/xMo/src
