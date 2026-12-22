@@ -82,7 +82,7 @@ def turn_right(yaw_vel=default_yaw_vel):
 
 def sleep():
     reset_movement()
-    key_data[0] = 6
+    key_data.data[0] = 6
     publisher.publish(key_data)
 
 
